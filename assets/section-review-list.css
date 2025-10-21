@@ -1,0 +1,12 @@
+.review-section__title {
+    text-align: center;
+    font-family: Calluna, serif;
+    font-weight: 400;
+    font-size: 45px;
+    line-height: 36px;
+    letter-spacing: 0%;
+    margin: 0;
+    border-bottom: 1px solid #D4CDBA;
+    padding: 32px 0px;
+}
+

@@ -1,19 +1,27 @@
-{%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: calc({{ section.settings.padding_top }}px * 0.75);
-    padding-bottom: calc({{ section.settings.padding_bottom }}px  * 0.75);
-  }
+{{ 'base.css' | asset_url | stylesheet_tag }}
+{{ 'section-review-list.css' | asset_url | stylesheet_tag }}
 
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
+{% style %}
+  .review-section {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
   }
-{%- endstyle -%}
-<div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="section-{{ section.id }}-padding">
-    {{ section.settings.custom_liquid }}
+{% endstyle %}
+
+<div class="review-section">
+  <div class="page-width">
+    <div class="review-section__header">
+      <h2 class="review-section__title">{{ section.settings.review_title }}</h2>
+      <div class="review-info">
+        <span>
+            <strong>4.8</strong> out of 5
+            <strong>472</strong> review
+        </span>
+      </div>
+    </div>
+    <div class="review-section__content">
+
+    </div>
   </div>
 </div>
 
@@ -24,10 +32,10 @@
   "class": "section",
   "settings": [
     {
-      "type": "liquid",
-      "id": "custom_liquid",
-      "label": "t:sections.custom-liquid.settings.custom_liquid.label",
-      "info": "t:sections.custom-liquid.settings.custom_liquid.info"
+      "type": "text",
+      "id": "review_title",
+      "label": "Title",
+      "default": "Customer Reviews"
     },
     {
       "type": "color_scheme",
